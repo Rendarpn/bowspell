@@ -65,7 +65,7 @@ export const CONFIG = {
   targets: {
     start: { x: 913, y: 426, ring: 100, disc: 40, bow: { x: 427, y: 653 } },
     play: { x: 720, y: 345, ring: 160, disc: 44, bow: { x: 413, y: 573 } },
-    action: { x: 727, y: 400, ring: 200, disc: 48, bow: { x: 413, y: 573 } },
+    action: { x: 661, y: 396, ring: 175, disc: 40, bow: { x: 413, y: 573 } },
   },
   // Text sizes (px at 1280x800) agreed with the approved concept panels.
   sizes: {

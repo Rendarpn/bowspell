@@ -104,20 +104,26 @@ function stageAction(api, renderer) {
   // BULLSEYE finished: the last E sits dead centre under a gold burst, the
   // other seven letters stay on the ring, all gold; junk has fallen away.
   game.discs = game.discs.filter((disc) => disc.kind === 'letter');
+  // Angles rotated -15 deg from the concept layout so the arrow to the
+  // centre E flies clear of L (unrotated, its shaft crossed L's disc).
   setSlots(game, [
-    { letter: 'S', occurrence: 4, kind: 'letter', angle: -90, state: 'hit' },
-    { letter: 'Y', occurrence: 6, kind: 'letter', angle: -40, state: 'hit' },
-    { letter: 'E', occurrence: 5, kind: 'letter', angle: 0, state: 'hit' },
-    { letter: 'B', occurrence: 0, kind: 'letter', angle: 50, state: 'hit' },
-    { letter: 'U', occurrence: 1, kind: 'letter', angle: 90, state: 'hit' },
-    { letter: 'L', occurrence: 3, kind: 'letter', angle: 140, state: 'hit' },
-    { letter: 'L', occurrence: 2, kind: 'letter', angle: 190, state: 'hit' },
+    { letter: 'S', occurrence: 4, kind: 'letter', angle: -105, state: 'hit' },
+    { letter: 'Y', occurrence: 6, kind: 'letter', angle: -55, state: 'hit' },
+    { letter: 'E', occurrence: 5, kind: 'letter', angle: -15, state: 'hit' },
+    { letter: 'B', occurrence: 0, kind: 'letter', angle: 35, state: 'hit' },
+    { letter: 'U', occurrence: 1, kind: 'letter', angle: 75, state: 'hit' },
+    { letter: 'L', occurrence: 3, kind: 'letter', angle: 125, state: 'hit' },
+    { letter: 'L', occurrence: 2, kind: 'letter', angle: 175, state: 'hit' },
     { letter: 'E', occurrence: 7, kind: 'letter', angle: 0, state: 'hit', center: true },
   ]);
+  // Arrow to the centre E: bow (413,573) to bullseye (661,396) is 304.69px;
+  // the head tip sits 52px ahead of the arrow position. The tip lands 10px
+  // inside the disc edge (r=40) so the gold head crosses the disc rim and
+  // still reads against the gold burst: t = (304.69 - 30 - 52) / 304.69.
+  game.stagedArrow = stagedArrowTo(game, renderer, 'E', 7, 0.731);
   const target = CONFIG.targets.action;
   game.burst = { x: target.x, y: target.y, age: 0.25, life: 0.9 };
   game.banner = { total: 345, base: 80, speed: 10, bullseye: 25, mult: 3, age: 0, life: 1.8 };
-  void renderer;
   return game;
 }
 

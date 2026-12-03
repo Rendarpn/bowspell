@@ -398,6 +398,9 @@ export function createRenderer(canvas, assets) {
     display('BULLSEYE! +25', 590, 134, 62, P.strawBright, { stroke: P.ink, strokeWidth: 3 });
     drawBurst(game);
     drawRing(game);
+    if (game.stagedArrow) {
+      drawArrow(game.stagedArrow.from, game.stagedArrow.to, game.stagedArrow.t);
+    }
     display(`+${game.banner ? game.banner.total : 345}`, 1085, 590, S.wordPop, P.strawBright, { stroke: P.ink, strokeWidth: 3 });
     body('WORD SCORE', 1085, 634, 40, P.cream, { stroke: P.ink, strokeWidth: 2 });
     const entry = game.words[game.wordIndex];
