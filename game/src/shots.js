@@ -76,18 +76,20 @@ function stagePlay(api, renderer) {
   game.timeLeft = 18;
   game.hits = 3;
   // LANTERN ring, clockwise from the top: T E R N X Q L A N.
+  // Angles rotated +10 deg from the old layout so the arrow to T flies
+  // clear of A (its tail grazed A's edge at -90/-190).
   setSlots(game, [
-    { letter: 'T', occurrence: 3, kind: 'letter', angle: -90 },
-    { letter: 'E', occurrence: 4, kind: 'letter', angle: -50 },
-    { letter: 'R', occurrence: 5, kind: 'letter', angle: -10 },
-    { letter: 'N', occurrence: 6, kind: 'letter', angle: 30 },
-    { letter: 'X', occurrence: -1, kind: 'junk', angle: 70 },
-    { letter: 'Q', occurrence: -1, kind: 'junk', angle: 110 },
-    { letter: 'L', occurrence: 0, kind: 'letter', angle: 150, state: 'hit' },
-    { letter: 'A', occurrence: 1, kind: 'letter', angle: 190, state: 'hit' },
-    { letter: 'N', occurrence: 2, kind: 'letter', angle: 230, state: 'hit' },
+    { letter: 'T', occurrence: 3, kind: 'letter', angle: -80 },
+    { letter: 'E', occurrence: 4, kind: 'letter', angle: -40 },
+    { letter: 'R', occurrence: 5, kind: 'letter', angle: 0 },
+    { letter: 'N', occurrence: 6, kind: 'letter', angle: 40 },
+    { letter: 'X', occurrence: -1, kind: 'junk', angle: 80 },
+    { letter: 'Q', occurrence: -1, kind: 'junk', angle: 120 },
+    { letter: 'L', occurrence: 0, kind: 'letter', angle: 160, state: 'hit' },
+    { letter: 'A', occurrence: 1, kind: 'letter', angle: 200, state: 'hit' },
+    { letter: 'N', occurrence: 2, kind: 'letter', angle: 240, state: 'hit' },
   ]);
-  game.stagedArrow = stagedArrowTo(game, renderer, 'T', 3, 0.7);
+  game.stagedArrow = stagedArrowTo(game, renderer, 'T', 3, 0.82);
   return game;
 }
 
