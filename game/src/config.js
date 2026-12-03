@@ -79,6 +79,7 @@ export const CONFIG = {
     finalLabel: 64,
     boardTitle: 48,
     boardWord: 44,
+    missedLabel: 40,
     feat: 38,
     discLetter: 58,
     ribbonLetter: 58,

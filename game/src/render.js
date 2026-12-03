@@ -418,24 +418,26 @@ export function createRenderer(canvas, assets) {
     // Word board.
     panel(40, 290, 580, 326, 14);
     body('WORD BOARD', 330, 342, S.boardTitle, P.strawBright, { stroke: P.ink, strokeWidth: 2 });
-    const done = game.board.filter((row) => row.done).map((row) => row.word);
-    const missed = game.board.filter((row) => !row.done).map((row) => row.word);
-    const leftCol = done.slice(0, 4);
-    const rightCol = done.slice(4);
-    leftCol.forEach((word, i) => {
-      symbols('★ ', 70, 400 + i * 56, S.boardWord, P.strawBright, { align: 'left', baseline: 'alphabetic' });
-      body(word, 118, 400 + i * 56, S.boardWord, P.cream, { align: 'left', stroke: P.ink, strokeWidth: 2 });
-    });
-    rightCol.forEach((word, i) => {
-      symbols('★ ', 360, 400 + i * 56, S.boardWord, P.strawBright, { align: 'left', baseline: 'alphabetic' });
-      body(word, 408, 400 + i * 56, S.boardWord, P.cream, { align: 'left', stroke: P.ink, strokeWidth: 2 });
-    });
-    missed.forEach((word, i) => {
-      const row = 3 - i;
-      symbols('× ', 360, 400 + row * 56, 44, '#9a9a8a', { align: 'left', baseline: 'alphabetic' });
-      body(word, 408, 400 + row * 56, S.boardWord, '#9a9a8a', { align: 'left', stroke: P.ink, strokeWidth: 2 });
-      body('MISSED', 408, 400 + row * 56 + 46, 28, P.brick, { align: 'left', stroke: P.ink, strokeWidth: 2 });
-    });
+    // Word board, row-major in run order: run word 2i+1 on the left,
+    // 2i+2 on the right, so reading left-to-right, top-to-bottom is the
+    // run itself. The missed word keeps its run slot, greyed, with a
+    // MISSED label underneath it, inside the panel.
+    const boardRowY = (i) => 394 + i * 52;
+    const drawBoardWord = (row, starX, wordX, y) => {
+      if (!row) return;
+      if (row.done) {
+        symbols('★ ', starX, y, S.boardWord, P.strawBright, { align: 'left', baseline: 'alphabetic' });
+        body(row.word, wordX, y, S.boardWord, P.cream, { align: 'left', stroke: P.ink, strokeWidth: 2 });
+      } else {
+        symbols('× ', starX, y, S.boardWord, '#9a9a8a', { align: 'left', baseline: 'alphabetic' });
+        body(row.word, wordX, y, S.boardWord, '#9a9a8a', { align: 'left', stroke: P.ink, strokeWidth: 2 });
+        body('MISSED', wordX, y + 44, S.missedLabel, P.brick, { align: 'left', stroke: P.ink, strokeWidth: 2 });
+      }
+    };
+    for (let i = 0; i < 4; i += 1) {
+      drawBoardWord(game.board[2 * i], 70, 118, boardRowY(i));
+      drawBoardWord(game.board[2 * i + 1], 360, 408, boardRowY(i));
+    }
     // Feats.
     panel(880, 286, 376, 326, 14);
     body('FEATS', 1068, 338, S.boardTitle, P.strawBright, { stroke: P.ink, strokeWidth: 2 });
