@@ -63,13 +63,13 @@ export const CONFIG = {
   // Straw-target centres on the hand-painted backdrops, canvas pixels.
   // The backdrops are 1920x1280 drawn cover at 1280x800 (scale 2/3, dy -27).
   targets: {
-    start: { x: 854, y: 397, ring: 105, disc: 40, bow: { x: 427, y: 653 } },
+    start: { x: 913, y: 426, ring: 100, disc: 40, bow: { x: 427, y: 653 } },
     play: { x: 760, y: 360, ring: 200, disc: 48, bow: { x: 413, y: 573 } },
     action: { x: 727, y: 400, ring: 200, disc: 48, bow: { x: 413, y: 573 } },
   },
   // Text sizes (px at 1280x800) agreed with the approved concept panels.
   sizes: {
-    rules: 46,
+    rules: 42,
     tagline: 52,
     clue: 46,
     hud: 48,

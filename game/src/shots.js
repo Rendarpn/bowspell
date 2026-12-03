@@ -65,7 +65,7 @@ function stageStart(api, renderer) {
   const game = api.game;
   game.screen = 'title';
   api.stageDemoWord();
-  game.stagedArrow = stagedArrowTo(game, renderer, 'O', 1, 0.92);
+  game.stagedArrow = stagedArrowTo(game, renderer, 'O', 1, 0.86);
   return game;
 }
 

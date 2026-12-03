@@ -319,7 +319,7 @@ export function createRenderer(canvas, assets) {
     drawBackdrop('start');
     display('BOWSPELL', 640, 122, S.title, P.strawBright, { stroke: P.ink, strokeWidth: 3 });
     body('Loose the letters. Spell the word.', 640, 176, S.tagline, P.cream, { stroke: P.ink, strokeWidth: 2 });
-    panel(30, 188, 766, 320, 14);
+    panel(30, 188, 700, 310, 14);
     const rules = [
       '1. Read the clue — then loose',
       'arrows at its letters, IN ORDER.',
@@ -330,12 +330,12 @@ export function createRenderer(canvas, assets) {
     ];
     let size = S.rules;
     ctx.font = `800 ${size}px ${CONFIG.fonts.body}`;
-    while (size > 40 && rules.some((line) => ctx.measureText(line).width > 722)) {
+    while (size > 40 && rules.some((line) => ctx.measureText(line).width > 670)) {
       size -= 1;
       ctx.font = `800 ${size}px ${CONFIG.fonts.body}`;
     }
     rules.forEach((line, i) => {
-      body(line, 52, 236 + i * 50, size, P.cream, { align: 'left' });
+      body(line, 52, 236 + i * 48, size, P.cream, { align: 'left' });
     });
     // Top-right HUD preview chip.
     panel(960, 8, 296, 100, 12);

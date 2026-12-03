@@ -336,10 +336,10 @@ export function createGame(seed) {
     const demoDiscs = [
       { letter: 'B', kind: 'letter', occurrence: 0, state: 'hit', slot: -1.8326 },
       { letter: 'O', kind: 'letter', occurrence: 1, state: 'idle', slot: -0.7854 },
-      { letter: 'W', kind: 'letter', occurrence: 2, state: 'idle', slot: 1.2217 },
-      { letter: 'X', kind: 'junk', occurrence: -1, state: 'idle', slot: 3.4034 },
-      { letter: 'Z', kind: 'junk', occurrence: -1, state: 'idle', slot: 0.1745 },
-      { letter: 'K', kind: 'decoy', occurrence: -1, state: 'idle', slot: 2.1817 },
+      { letter: 'W', kind: 'letter', occurrence: 2, state: 'idle', slot: 0.1745 },
+      { letter: 'X', kind: 'junk', occurrence: -1, state: 'idle', slot: 2.4435 },
+      { letter: 'Z', kind: 'junk', occurrence: -1, state: 'idle', slot: 3.5431 },
+      { letter: 'K', kind: 'decoy', occurrence: -1, state: 'idle', slot: 1.3963 },
     ];
     for (const disc of demoDiscs) disc.shake = 0;
     game.discs = demoDiscs;
