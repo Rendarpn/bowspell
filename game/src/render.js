@@ -9,7 +9,7 @@ export const SCREEN_TITLE = 'title';
 export const SCREEN_PLAY = 'play';
 export const SCREEN_END = 'end';
 
-export const START_BUTTON = { x: 1016, y: 708, w: 240, h: 74 };
+export const START_BUTTON = { x: 1016, y: 722, w: 240, h: 74 };
 export const AGAIN_BUTTON = { x: 480, y: 706, w: 320, h: 76 };
 
 const { width: W, height: H } = CONFIG.canvas;
@@ -122,6 +122,17 @@ export function createRenderer(canvas, assets) {
       ctx.strokeStyle = P.plainDiscEdge;
     }
     ctx.stroke();
+    // Gold ring on the next letter to loose, so the target reads at a glance.
+    const entry = game.words[game.wordIndex];
+    const isNext = entry && disc.kind === 'letter' && disc.state === 'idle'
+      && disc.letter === entry.word[game.hits] && disc.occurrence === game.hits;
+    if (isNext) {
+      ctx.strokeStyle = P.strawBright;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(x, y, r + 6, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     if (disc.state === 'cracked') {
       ctx.strokeStyle = 'rgba(42, 31, 20, 0.8)';
       ctx.lineWidth = 3;
@@ -308,7 +319,7 @@ export function createRenderer(canvas, assets) {
     drawBackdrop('start');
     display('BOWSPELL', 640, 122, S.title, P.strawBright, { stroke: P.ink, strokeWidth: 3 });
     body('Loose the letters. Spell the word.', 640, 176, S.tagline, P.cream, { stroke: P.ink, strokeWidth: 2 });
-    panel(30, 188, 766, 284, 14);
+    panel(30, 188, 766, 320, 14);
     const rules = [
       '1. Read the clue — then loose',
       'arrows at its letters, IN ORDER.',
@@ -324,7 +335,7 @@ export function createRenderer(canvas, assets) {
       ctx.font = `800 ${size}px ${CONFIG.fonts.body}`;
     }
     rules.forEach((line, i) => {
-      body(line, 52, 236 + i * 43, size, P.cream, { align: 'left' });
+      body(line, 52, 236 + i * 50, size, P.cream, { align: 'left' });
     });
     // Top-right HUD preview chip.
     panel(960, 8, 296, 100, 12);
@@ -336,7 +347,8 @@ export function createRenderer(canvas, assets) {
     if (game.stagedArrow) {
       drawArrow(game.stagedArrow.from, game.stagedArrow.to, game.stagedArrow.t);
     }
-    body('Clue: “It looses the arrow”', 580, 660, S.clue, P.cream, { stroke: P.ink, strokeWidth: 2 });
+    body('Clue: “It looses', 660, 636, 38, P.cream, { stroke: P.ink, strokeWidth: 2 });
+    body('the arrow”', 660, 682, 38, P.cream, { stroke: P.ink, strokeWidth: 2 });
     drawRibbon('BOW', 1, 580, 706);
     panel(896, 610, 360, 108, 12);
     body('AIM with mouse', 1076, 656, 40, P.cream, { stroke: P.ink, strokeWidth: 2 });

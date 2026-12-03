@@ -63,7 +63,7 @@ export const CONFIG = {
   // Straw-target centres on the hand-painted backdrops, canvas pixels.
   // The backdrops are 1920x1280 drawn cover at 1280x800 (scale 2/3, dy -27).
   targets: {
-    start: { x: 1000, y: 400, ring: 135, disc: 46, bow: { x: 427, y: 653 } },
+    start: { x: 854, y: 397, ring: 105, disc: 40, bow: { x: 427, y: 653 } },
     play: { x: 760, y: 360, ring: 200, disc: 48, bow: { x: 413, y: 573 } },
     action: { x: 727, y: 400, ring: 200, disc: 48, bow: { x: 413, y: 573 } },
   },

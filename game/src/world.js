@@ -334,12 +334,12 @@ export function createGame(seed) {
     game.streak = 0;
     game.lives = CONFIG.run.lives;
     const demoDiscs = [
-      { letter: 'B', kind: 'letter', occurrence: 0, state: 'hit', slot: -Math.PI / 2 },
-      { letter: 'O', kind: 'letter', occurrence: 1, state: 'idle', slot: -0.17 },
-      { letter: 'W', kind: 'letter', occurrence: 2, state: 'idle', slot: 0.61 },
-      { letter: 'X', kind: 'junk', occurrence: -1, state: 'idle', slot: 1.4 },
-      { letter: 'Z', kind: 'junk', occurrence: -1, state: 'idle', slot: 2.27 },
-      { letter: 'K', kind: 'decoy', occurrence: -1, state: 'idle', slot: 3.32 },
+      { letter: 'B', kind: 'letter', occurrence: 0, state: 'hit', slot: -1.8326 },
+      { letter: 'O', kind: 'letter', occurrence: 1, state: 'idle', slot: -0.7854 },
+      { letter: 'W', kind: 'letter', occurrence: 2, state: 'idle', slot: 1.2217 },
+      { letter: 'X', kind: 'junk', occurrence: -1, state: 'idle', slot: 3.4034 },
+      { letter: 'Z', kind: 'junk', occurrence: -1, state: 'idle', slot: 0.1745 },
+      { letter: 'K', kind: 'decoy', occurrence: -1, state: 'idle', slot: 2.1817 },
     ];
     for (const disc of demoDiscs) disc.shake = 0;
     game.discs = demoDiscs;
