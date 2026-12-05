@@ -437,9 +437,13 @@ export function createRenderer(canvas, assets) {
         body('MISSED', wordX, y + 44, S.missedLabel, P.brick, { align: 'left', stroke: P.ink, strokeWidth: 2 });
       }
     };
+    // The board is the permanent collection across runs, so the end screen
+    // shows its most recent eight entries: exactly the run just played.
+    // (A board of eight or fewer shows unchanged.)
+    const shown = game.board.slice(-8);
     for (let i = 0; i < 4; i += 1) {
-      drawBoardWord(game.board[2 * i], 70, 118, boardRowY(i));
-      drawBoardWord(game.board[2 * i + 1], 360, 408, boardRowY(i));
+      drawBoardWord(shown[2 * i], 70, 118, boardRowY(i));
+      drawBoardWord(shown[2 * i + 1], 360, 408, boardRowY(i));
     }
     // Feats.
     panel(880, 286, 376, 326, 14);

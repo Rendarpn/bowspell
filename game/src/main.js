@@ -12,6 +12,7 @@ import { createRenderer, START_BUTTON, AGAIN_BUTTON, inRect } from './render.js'
 import { stageShot } from './shots.js';
 
 const BEST_KEY = 'bowspell.best';
+const BOARD_KEY = 'bowspell.board';
 const MAX_FRAME = 0.05;
 
 const params = new URLSearchParams(window.location.search);
@@ -80,6 +81,31 @@ function saveBest(value) {
   }
 }
 
+// The word board is the permanent collection of every word ever spelled
+// (Concept Lock section 1): it survives closing and reopening the game.
+// Stored as JSON next to the best score, same try/catch pattern.
+function readBoard() {
+  try {
+    const raw = window.localStorage.getItem(BOARD_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (row) => row && typeof row.word === 'string' && typeof row.done === 'boolean',
+    );
+  } catch {
+    return [];
+  }
+}
+
+function saveBoard(board) {
+  try {
+    window.localStorage.setItem(BOARD_KEY, JSON.stringify(board));
+  } catch {
+    // Storage can be off: the board then lasts this visit only.
+  }
+}
+
 window.__bowspell = { game, api, renderer };
 
 function runShot(name) {
@@ -99,6 +125,13 @@ function runShot(name) {
 function runGame() {
   const input = createInput(canvas);
   let best = readBest();
+  // Restore the permanent word board before the first title frame, so a
+  // board spelled in an earlier visit is still there when the game opens.
+  game.board = readBoard();
+  let savedBoardLength = game.board.length;
+  // Set when endRun() has fired for the current run, so the final score
+  // and the board are saved exactly once however the run ended.
+  let endedNotified = false;
   let last = performance.now();
 
   function announce(message) {
@@ -113,6 +146,7 @@ function runGame() {
 
   function startRun() {
     api.startRandomRun();
+    endedNotified = false;
     announce(`Word 1 of 8. ${CONFIG.run.lives} hearts.`);
   }
 
@@ -121,6 +155,9 @@ function runGame() {
       best = game.score;
       saveBest(best);
     }
+    // Persist the permanent word board at the end of every run, so it is
+    // still filled when the game is closed and opened again.
+    saveBoard(game.board);
     announce(`Final score ${game.score}. Words ${game.wordsDone} of 8. Best streak ${game.bestStreak}.`);
   }
 
@@ -136,13 +173,24 @@ function runGame() {
     } else if (game.screen === 'play') {
       const loose = input.takeLoose();
       if (loose) api.looseArrow(loose);
-      const wasOver = game.over;
       api.step(dt);
-      if (game.over && !wasOver) endRun();
+      // Persist the board as soon as a word lands on it, so closing the
+      // tab mid-run still keeps every word spelled so far.
+      if (game.board.length !== savedBoardLength) {
+        savedBoardLength = game.board.length;
+        saveBoard(game.board);
+      }
     } else if (game.screen === 'end') {
       const click = input.takeClick();
       const loose = click ? null : input.takeLoose();
       if ((click && inRect(click, AGAIN_BUTTON)) || loose || input.takeConfirm()) startRun();
+    }
+    // The run-end save lives here, not inside the play branch: the run can
+    // end on the same step that flips the screen to 'end', so the
+    // transition is watched at frame level and fires exactly once.
+    if (game.over && !endedNotified) {
+      endedNotified = true;
+      endRun();
     }
     renderer.draw(game, input.aim);
   }

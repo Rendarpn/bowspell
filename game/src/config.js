@@ -32,6 +32,9 @@ export const CONFIG = {
   ],
   // Bullseye: impact within 25% of a disc radius from its centre.
   bullseyeFraction: 0.25,
+  // Catch radius: an arrow only counts as a hit when it lands within this
+  // multiple of a disc radius from a disc centre; anything further is a MISS.
+  catchRadiusFraction: 1,
   // Wind pushes a flying arrow sideways, pixels per wind step per second.
   windDrift: 90,
   arrowFlightSeconds: 0.28,

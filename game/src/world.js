@@ -133,7 +133,10 @@ export function createGame(seed) {
     game.streak = 0;
     game.bestStreak = 0;
     game.lives = CONFIG.run.lives;
-    game.board = [];
+    // The word board is NOT reset here: it is the permanent collection of
+    // every word ever spelled (Concept Lock section 1), kept across runs
+    // and across visits via localStorage in main.js. A new run appends to
+    // it; the end screen shows its most recent eight entries.
     game.feats = new Set();
     game.junkHitThisRun = false;
     game.wordsDone = 0;
@@ -276,7 +279,10 @@ export function createGame(seed) {
   function looseArrow(point) {
     if (game.screen !== 'play' || game.arrow || game.over) return false;
     const target = CONFIG.targets.play;
-    const drift = game.wind * 40;
+    // Single wind model: CONFIG.windDrift is pixels per wind step per
+    // second, over the arrow's flight time, so the sideways drift is
+    // wind x windDrift x arrowFlightSeconds (wind 2 lands ~50px off aim).
+    const drift = game.wind * CONFIG.windDrift * CONFIG.arrowFlightSeconds;
     game.arrow = {
       from: { x: target.bow.x, y: target.bow.y },
       to: { x: point.x + drift, y: point.y },
